@@ -49,7 +49,6 @@ function gallery() {
   const status = one('#gallery-status')
   const dialog = one('dialog')
   const large = one('.large-photo')
-  const photo = large.querySelector('img')
   const scale = one('.change-scale')
   let selected = 0
 
@@ -85,8 +84,26 @@ function gallery() {
 
   function openImage() {
     const current = panels[selected].querySelector('img')
-    photo.src = current.src
+    const full = current.src
+    const small = full.replace('.webp', '-1216.webp')
+    const photo = new Image(2432, 1432)
     photo.alt = current.alt
+    // Keep the selected screenshot visible while the full image loads.
+    // A late response can only replace its own preview, even across rapid reopens.
+    if (current.complete && current.naturalWidth && current.currentSrc === small) {
+      const preview = new Image(2432, 1432)
+      preview.src = small
+      preview.alt = current.alt
+      large.replaceChildren(preview)
+      photo.onload = () => preview.replaceWith(photo)
+    } else {
+      large.replaceChildren(photo)
+      photo.onerror = () => {
+        photo.onerror = null
+        photo.src = small
+      }
+    }
+    photo.src = full
     one('#image-title').textContent = tabs[selected].textContent.trim()
     document.documentElement.classList.toggle('classic-scrollbar', window.innerWidth > document.documentElement.clientWidth)
     dialog.showModal()
