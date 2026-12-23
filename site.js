@@ -34,12 +34,6 @@ function navigation() {
   window.addEventListener('resize', () => {
     if (menu.classList.contains('open') && !button.offsetWidth) setOpen(false)
   })
-  const showPrivacy = () => {
-    if (location.hash === '#datenschutz') one('#datenschutz').open = true
-  }
-  one('footer a[href="#datenschutz"]').addEventListener('click', () => { one('#datenschutz').open = true })
-  window.addEventListener('hashchange', showPrivacy)
-  showPrivacy()
 }
 
 function gallery() {
@@ -155,73 +149,42 @@ function gallery() {
   one('.tools').hidden = false
 }
 
-// The demo only implements part of the folder filter, over the six named examples.
-function matches(name, query) {
-  const lower = name.toLocaleLowerCase('de')
-  const extension = lower.split('.').pop()
-  const extensions = []
-  for (const token of query.toLocaleLowerCase('de').trim().split(/\s+/)) {
-    const excluded = token.startsWith('-') && token.length > 1
-    const term = excluded ? token.slice(1) : token
-    const ext = term.match(/^(?:\*\.|ext:\.?)(.+)$/)
-    if (ext) {
-      if (excluded && extension === ext[1]) return false
-      if (!excluded) extensions.push(ext[1])
-    } else if (lower.includes(term) === excluded) return false
-  }
-  return !extensions.length || extensions.includes(extension)
-}
+// Files stay on the device. Only the expected ZIP size can enter the digest operation.
+function verification() {
+  const panel = one('.verification')
+  if (!panel || !window.crypto?.subtle) return
 
-function search() {
-  const input = one('.input input')
-  const clear = one('.clear')
-  const count = one('#matches')
-  const files = all('.files button')
-  const results = one('.results')
-  const empty = one('.empty')
-  let selected = files[0]
+  const input = panel.querySelector('input')
+  const result = panel.querySelector('output')
+  const expected = panel.querySelector('code').textContent
+  const bytes = Number(input.dataset.bytes)
+  let request = 0
 
-  function show(button) {
-    selected = button
-    for (const file of files) {
-      const active = file === button
-      file.setAttribute('aria-pressed', String(active))
-      document.getElementById(file.getAttribute('aria-controls')).hidden = !active
+  input.addEventListener('change', async () => {
+    const current = ++request
+    const file = input.files[0]
+    const report = (state, message) => {
+      if (current !== request) return
+      result.dataset.state = state
+      result.textContent = message
     }
-    one('#selection').textContent = button ? 'Vorschau von ' + button.textContent : ''
-  }
-
-  function filter() {
-    clear.hidden = input.value.length === 0
-    for (const file of files) file.hidden = !matches(file.textContent, input.value)
-    const visible = files.filter(file => !file.hidden)
-    count.textContent = visible.length === 1 ? '1 Datei' : visible.length + ' Dateien'
-    results.hidden = !visible.length
-    empty.hidden = !!visible.length
-    if (!selected || selected.hidden) show(visible[0])
-  }
-
-  function apply(value) {
-    input.value = value
-    filter()
-    input.focus({ preventScroll: true })
-  }
-
-  for (const file of files) file.addEventListener('click', () => show(file))
-  for (const button of all('[data-query]')) {
-    button.addEventListener('click', () => apply(button.dataset.query))
-  }
-  input.addEventListener('input', filter)
-  input.addEventListener('keydown', event => {
-    if (event.isComposing) return
-    if (event.key === 'Escape') apply('')
-    if (event.key === 'Enter' && selected) selected.focus()
+    if (!file) return report('', '')
+    if (file.size !== bytes) {
+      return report('error', 'Die Dateigröße stimmt nicht überein. Wähle die unveränderte ZIP dieser Version.')
+    }
+    report('pending', 'Prüfsumme wird berechnet …')
+    try {
+      const digest = await crypto.subtle.digest('SHA-256', await file.arrayBuffer())
+      const hash = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('')
+      if (hash === expected) report('ok', 'Die Prüfsumme stimmt. Deine ZIP entspricht dieser Version.')
+      else report('error', 'Die Prüfsumme weicht ab. Öffne die Datei nicht und lade das Paket erneut herunter.')
+    } catch {
+      report('error', 'Die Datei konnte nicht gelesen werden. Wähle sie erneut aus.')
+    }
   })
-  clear.addEventListener('click', () => apply(''))
-  one('.reset').addEventListener('click', () => apply(''))
-  filter()
+  panel.querySelector('.local-check').hidden = false
 }
 
 navigation()
 gallery()
-search()
+verification()

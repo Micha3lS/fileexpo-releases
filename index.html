@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#edf7ff">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#edf7ff">
-  <meta name="description" content="FileExpo für Windows 11 bringt Tabs, zwei Ordner und eine Dateivorschau in ein Fenster. Entdecke die Ansichten und probiere die Suche im Browser aus.">
+  <meta name="description" content="FileExpo ist ein schneller Dateimanager für Windows 11. Öffne zwei Ordner nebeneinander, verschiebe Dateien und sieh dir Bilder direkt an.">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
   <title>FileExpo – Dateimanager für Windows 11</title>
@@ -19,24 +19,19 @@
   <meta property="og:image:alt" content="FileExpo zeigt ein Bild der Bergbahn neben der Dateiliste an.">
   <link rel="icon" href="assets/fileexpo.svg" type="image/svg+xml">
   <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css">
-  <script src="site.js?v=2" defer></script>
+  <link rel="stylesheet" href="site.css?v=3">
+  <script src="site.js?v=3" defer></script>
 </head>
 <body id="oben">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="windows-logo" viewBox="0 0 20 20" fill="currentColor" stroke="none">
       <path d="M1 1h8.5v8.5H1zm9.5 0H19v8.5h-8.5zM1 10.5h8.5V19H1zm9.5 0H19V19h-8.5z"/>
     </symbol>
-    <symbol id="search" viewBox="0 0 24 24">
-      <circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>
-    </symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
     <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
     <symbol id="photo" viewBox="0 0 24 24">
       <rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.5"/><path d="m6 20 9-9 6 6"/>
-    </symbol>
-    <symbol id="doc" viewBox="0 0 24 24">
-      <path d="M5 5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2ZM13 3v6h6M9 13h6m-6 4h4"/>
     </symbol>
     <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
   </svg>
@@ -51,8 +46,8 @@
         <a href="#tasten">Tastenkürzel</a>
         <a href="#fragen">Fragen</a>
       </nav>
-      <a class="pill platform" aria-label="Für Windows" href="#windows">
-        <svg aria-hidden="true"><use href="#windows-logo"/></svg><span>Für Windows</span>
+      <a class="pill platform" aria-label="Download" href="#windows">
+        <svg aria-hidden="true"><use href="#download"/></svg><span>Download</span>
       </a>
       <button class="menu-button icon-button" type="button" aria-controls="menue" aria-expanded="false" aria-label="Menü öffnen" hidden>
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg>
@@ -68,12 +63,13 @@
       </picture>
       <div class="intro">
         <h1>Deine Dateien <span>im Blick.</span></h1>
-        <p>FileExpo ist ein Dateimanager für Windows 11 mit Tabs, geteilter Ansicht und direkter Dateivorschau.</p>
-        <a class="pill primary" href="#demo">
-          <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor" stroke="none"><path d="M4.6 4.1a1.8 1.8 0 0 1 2.7-1.6l10 5.9a1.85 1.85 0 0 1 0 3.2l-10 5.9a1.8 1.8 0 0 1-2.7-1.6Z"/></svg>
-          <span class="interactive">Demo ausprobieren</span>
-          <noscript>Suche kennenlernen</noscript>
+        <p>Der schnelle Dateimanager für Windows 11. Mit Tabs, zwei Ordnern nebeneinander und direkter Vorschau.</p>
+        <!-- download-hero -->
+        <a class="pill primary" href="#windows">
+          <svg aria-hidden="true"><use href="#windows-logo"/></svg>Windows-Download
         </a>
+        <span class="release-info">Noch im Test</span>
+        <!-- /download-hero -->
       </div>
       <section id="funktionen" class="gallery" aria-label="Funktionen von FileExpo">
         <div class="tools" hidden>
@@ -109,7 +105,7 @@
           <a class="window" href="assets/split-slate.webp" aria-label="Geteilte Ansicht vergrößern">
             <img src="assets/split-slate.webp" srcset="assets/split-slate-1216.webp 1216w, assets/split-slate.webp 2432w" sizes="(min-width: 1420px) 1080px, (min-width: 1081px) 76vw, 90vw" loading="lazy" width="2432" height="1432" alt="FileExpo zeigt die Ordner Alpenreise und Sommer in zwei unabhängigen Bereichen mit eigenen Tabs.">
           </a>
-          <p>Mit <kbd>F3</kbd> öffnest du die zweite Ansicht und ziehst Dateien von Ordner zu Ordner.</p>
+          <p>Mit <kbd>F3</kbd> öffnest du zwei Ordner nebeneinander und ziehst Dateien direkt von einem zum anderen.</p>
         </div>
         <div class="panel" id="commands" role="tabpanel" aria-labelledby="tab-commands" hidden>
           <a class="window" href="assets/commands-slate.webp" aria-label="Befehlspalette vergrößern">
@@ -121,63 +117,10 @@
       </section>
     </div>
 
-    <section id="demo" class="layout demo" aria-labelledby="demo-title">
-      <div class="description">
-        <h2 id="demo-title">Wo war das Foto?</h2>
-        <p class="interactive">Tippe einen Teil des Namens ein oder filtere nach Dateityp. Wähle eine Datei aus, um sie anzusehen.</p>
-        <noscript>
-          <p>Drücke in FileExpo <kbd>Strg</kbd> + <kbd>F</kbd> und tippe <kbd>*.png</kbd>, um PNG-Bilder im aktuellen Ordner zu finden. Mit <kbd>*.pdf -Entwurf</kbd> blendest du Entwürfe aus der PDF-Suche aus.</p>
-          <p>Für die interaktive Demo im Browser brauchst du JavaScript.</p>
-        </noscript>
-        <div class="examples" role="group" aria-label="Beispielfilter">
-          <button type="button" data-query="see">see</button>
-          <button type="button" data-query="*.png">*.png</button>
-          <button type="button" data-query="*.pdf -Entwurf">*.pdf -Entwurf</button>
-        </div>
-        <p class="note">Die Demo nutzt nur Beispieldateien und läuft direkt in deinem Browser.</p>
-      </div>
-      <div class="finder" role="search" aria-label="Beispielordner Alpenreise">
-        <div class="finder-head">
-          <div class="folder"><img src="assets/fileexpo.svg" width="23" height="20" alt="">Alpenreise</div>
-          <span id="matches" role="status" aria-atomic="true">6 Dateien</span>
-        </div>
-        <div class="input">
-          <label for="filter"><svg aria-hidden="true"><use href="#search"/></svg><span class="sr-only">In Alpenreise suchen</span></label>
-          <input type="text" id="filter" inputmode="search" autocorrect="off" enterkeyhint="search" placeholder="In Alpenreise suchen" autocomplete="off" spellcheck="false" autocapitalize="off" maxlength="128">
-          <button type="button" class="icon-button clear" aria-label="Suche löschen" hidden>
-            <svg aria-hidden="true"><use href="#close"/></svg>
-          </button>
-        </div>
-        <div class="results">
-          <div class="files" role="group" aria-label="Beispieldateien">
-            <button type="button" aria-pressed="true" aria-controls="cable"><svg aria-hidden="true"><use href="#photo"/></svg>Bergbahn.png</button>
-            <button type="button" aria-pressed="false" aria-controls="lake"><svg aria-hidden="true"><use href="#photo"/></svg>Bergsee.png</button>
-            <button type="button" aria-pressed="false" aria-controls="list"><svg aria-hidden="true"><use href="#doc"/></svg>Packliste.txt</button>
-            <button type="button" aria-pressed="false" aria-controls="draft"><svg aria-hidden="true"><use href="#doc"/></svg>Reiseplan Entwurf.pdf</button>
-            <button type="button" aria-pressed="false" aria-controls="plan"><svg aria-hidden="true"><use href="#doc"/></svg>Reiseplan.pdf</button>
-            <button type="button" aria-pressed="false" aria-controls="hike"><svg aria-hidden="true"><use href="#doc"/></svg>Wanderkarte.pdf</button>
-          </div>
-          <section class="sample" aria-label="Dateivorschau">
-            <img id="cable" src="assets/bergbahn.webp" alt="Eine rote Gondel über dem Tal." width="640" height="800" loading="lazy">
-            <img id="lake" src="assets/bergsee-klein.webp" alt="Bergsee und schneebedeckte Gipfel im Morgenlicht." width="850" height="478" loading="lazy" hidden>
-            <div id="list" hidden><strong>Packliste</strong>Wanderschuhe<br>Kamera<br>Trinkflasche<br>Regenjacke</div>
-            <div id="draft" hidden><strong>Reiseplan</strong>Entwurf<br><br>Samstag<br>Wandern oder mit der Bahn zum Gipfel?</div>
-            <div id="plan" hidden><strong>Reiseplan</strong>Samstag<br>9 Uhr Bergbahn<br>12 Uhr Berghütte<br>16 Uhr Seeufer</div>
-            <div id="hike" hidden><strong>Seerunde</strong>Talstation<br>Waldweg<br>Bootshaus<br>Talstation<br><br>6 km · 2 Stunden</div>
-          </section>
-        </div>
-        <div class="empty" hidden>
-          <strong>Keine passende Datei</strong>
-          <button type="button" class="reset">Alle Dateien zeigen</button>
-        </div>
-        <div id="selection" class="sr-only" role="status"></div>
-      </div>
-    </section>
-
     <section class="layout shortcuts" id="tasten" aria-labelledby="shortcuts-title">
       <div class="description">
         <h2 id="shortcuts-title">Tastenkürzel</h2>
-        <p>Hier findest du eine Auswahl für den Alltag. Alle Kürzel und Mausgesten stehen in FileExpo unter <span lang="en">Settings → Shortcuts</span>.</p>
+        <p>Alle Tastenkürzel und Mausgesten findest du unter <span lang="en">Settings → Shortcuts</span>.</p>
       </div>
       <dl>
         <div><dt>Neuer Tab</dt><dd><kbd>Strg</kbd> + <kbd>T</kbd></dd></div>
@@ -194,24 +137,16 @@
       <h2 id="faq-title">Häufige Fragen</h2>
       <div class="questions">
         <details>
-          <summary>Kann ich den Windows-Explorer weiter nutzen?</summary>
-          <p>Ja. Du entscheidest, ob FileExpo normale Ordner oder neue Fenster mit <kbd>Win</kbd> + <kbd>E</kbd> öffnen soll. Beides lässt sich unter <span lang="en">Settings → Windows → Manage Windows integration</span> zurückstellen. Ob die Tastenkombination funktioniert, hängt von deiner Windows-Version ab. Desktop, Taskleiste und Systemordner bleiben bei Windows.</p>
+          <summary>Kann FileExpo den Windows-Explorer ersetzen?</summary>
+          <p>Ja, für die meisten Aufgaben wie Suchen, Kopieren und Entpacken. Du kannst FileExpo als Standard für Ordner festlegen und jederzeit zum Windows-Explorer zurückwechseln.</p>
         </details>
         <details>
-          <summary>Was passiert bei gleichen Dateinamen?</summary>
-          <p>FileExpo fragt beim Kopieren und Verschieben nach. Du kannst die vorhandene Datei ersetzen, die neue überspringen oder beide behalten. Bei <span lang="en">Keep Both</span> erhält die neue Datei einen anderen Namen. Sichere wichtige Dateien zusätzlich an einem unabhängigen Ort.</p>
+          <summary>Was geht mit FileExpo schneller?</summary>
+          <p>Quelle und Ziel liegen nebeneinander. So verschiebst du Dateien ohne Fensterwechsel. Mehrere Dateien kannst du in einem Schritt umbenennen und die neuen Namen vorher prüfen.</p>
         </details>
         <details>
           <summary>Wie bekomme ich Updates?</summary>
-          <p>Öffne in der installierten App <span lang="en">Settings → Updates</span> und wähle <span lang="en">Check for updates</span>. FileExpo prüft heruntergeladene Updates vor der Installation. Für öffentliche Updates brauchst du kein GitHub-Konto.</p>
-        </details>
-        <details>
-          <summary>Was brauche ich für FileExpo?</summary>
-          <p>Die Vorschau ist für Windows 11 auf einem x64-PC mit DirectX 12 gedacht. Das Setup installiert FileExpo für dein Windows-Konto. Die App hat derzeit eine englische Oberfläche.</p>
-        </details>
-        <details id="datenschutz">
-          <summary>Welche Daten verwendet diese Website?</summary>
-          <p>Die Suche in der Demo bleibt im Browser. Die Seite verwendet keine eigenen Cookies oder Analysewerkzeuge. Bilder und Schrift liegen bei der Website. Beim Aufruf protokolliert GitHub Pages deine IP-Adresse zu Sicherheitszwecken. Weitere Informationen findest du in den <a href="https://docs.github.com/de/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">Hinweisen zu GitHub Pages</a> und der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
+          <p>Wähle in FileExpo <span lang="en">Settings → Updates → Check for updates</span>. Die App prüft jedes Update vor der Installation. Du brauchst kein GitHub-Konto.</p>
         </details>
       </div>
     </section>
@@ -219,10 +154,12 @@
     <section id="windows" class="availability" aria-labelledby="platform-title">
       <img src="assets/fileexpo.svg" alt="" width="62" height="53">
       <h2 id="platform-title">FileExpo für Windows 11</h2>
-      <p>Die erste Version ist im Test. Sobald sie freigegeben ist, findest du hier den Download für Windows 11 x64.</p>
-      <a class="pill primary" href="https://github.com/Micha3lS/fileexpo-releases#readme">
-        Installationshinweise <svg aria-hidden="true"><use href="#external"/></svg>
+      <!-- download-panel -->
+      <p class="requirements">Die erste Vorabversion für Windows 11 x64 ist noch im Test. Sobald sie freigegeben ist, kannst du sie hier herunterladen.</p>
+      <a class="pill primary" href="https://github.com/Micha3lS/fileexpo-releases/releases">
+        Releases auf GitHub <svg aria-hidden="true"><use href="#external"/></svg>
       </a>
+      <!-- /download-panel -->
     </section>
   </main>
   <footer>
@@ -231,6 +168,10 @@
       <a href="#datenschutz">Datenschutz</a>
       <a href="https://github.com/Micha3lS/fileexpo-releases">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
     </nav>
+    <section class="privacy" id="datenschutz" tabindex="-1" aria-labelledby="privacy-title">
+      <h2 id="privacy-title">Datenschutz</h2>
+      <p>Diese Seite setzt keine eigenen Cookies und nutzt keine Analysewerkzeuge. Bilder und Schrift liegen bei der Website. Beim Aufruf protokolliert GitHub Pages deine IP-Adresse zu Sicherheitszwecken. Weitere Informationen findest du in den <a href="https://docs.github.com/de/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">Hinweisen zu GitHub Pages</a> und der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
+    </section>
   </footer>
 
   <dialog aria-labelledby="image-title">
